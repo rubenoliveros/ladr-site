@@ -3,16 +3,16 @@
    ========================================================================== */
 
 :root {
-  /* Paleta oficial LADR (ver PALETA.md): negro, cromo, dorado y fuego. */
-  --color-bg-primary: #0b0b0c;
-  --color-bg-secondary: #121214;
-  --color-bg-surface: #161618;
-  --color-bg-surface-elevated: #242428;
+  /* Paleta oficial LADR (ver PALETA.md): carbón cálido, cromo, dorado y fuego. */
+  --color-bg-primary: #141418;
+  --color-bg-secondary: #1b1b21;
+  --color-bg-surface: #202027;
+  --color-bg-surface-elevated: #2a2a33;
 
   /* Tokens LADR */
-  --bg-primary: #0b0b0c;
-  --bg-surface: #161618;
-  --border-subtle: #2a2a2e;
+  --bg-primary: #141418;
+  --bg-surface: #202027;
+  --border-subtle: #34343e;
   --text-primary: #f5f5f7;
   --text-secondary: #b0b3b8;
   --accent-gold-light: #fde047;
@@ -26,7 +26,7 @@
   --rgb-sancocho: 220, 38, 38;
   --rgb-cromo: 176, 179, 184;
   --rgb-hueso: 245, 245, 247;
-  --rgb-bg: 11, 11, 12;
+  --rgb-bg: 20, 20, 24;
   --rgb-success: 107, 191, 89;
 
   /* Glassmorphism Surfaces */

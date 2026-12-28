@@ -30,7 +30,7 @@ export const ladrData = {
   shortName: 'LADR',
   tagline: 'Comunidad musical y de entretenimiento con proyectos vivos y rotativos.',
   location: 'Colombia',
-  logo: '/images/logo/ladr-logo.jpg',
+  logo: '/images/logo/ladr-logo.webp',
   mission:
     'Construir un espacio comunitario donde músicos, creadores y público se encuentren alrededor de proyectos vivos, eventos propios y decisiones transparentes.',
   vision:
