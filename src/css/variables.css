@@ -1,0 +1,90 @@
+/* ==========================================================================
+   LOS AMIGOS DE RUBÉN (LADR) - DESIGN TOKENS & SYSTEM VARIABLES
+   ========================================================================== */
+
+:root {
+  /* Paleta oficial LADR (ver PALETA.md): negro, cromo, dorado y fuego. */
+  --color-bg-primary: #0b0b0c;
+  --color-bg-secondary: #121214;
+  --color-bg-surface: #161618;
+  --color-bg-surface-elevated: #242428;
+
+  /* Tokens LADR */
+  --bg-primary: #0b0b0c;
+  --bg-surface: #161618;
+  --border-subtle: #2a2a2e;
+  --text-primary: #f5f5f7;
+  --text-secondary: #b0b3b8;
+  --accent-gold-light: #fde047;
+  --accent-gold: #f59e0b;
+  --accent-gold-dark: #b45309;
+  --accent-orange: #f97316;
+  --accent-red: #dc2626;
+
+  /* Canales RGB para transparencias: rgba(var(--rgb-cromo), 0.12) */
+  --rgb-rayo: 245, 158, 11;
+  --rgb-sancocho: 220, 38, 38;
+  --rgb-cromo: 176, 179, 184;
+  --rgb-hueso: 245, 245, 247;
+  --rgb-bg: 11, 11, 12;
+  --rgb-success: 107, 191, 89;
+
+  /* Glassmorphism Surfaces */
+  --color-bg-glass: rgba(18, 18, 20, 0.78);
+  --color-bg-glass-card: rgba(22, 22, 24, 0.65);
+  --color-bg-glass-hover: rgba(36, 36, 40, 0.85);
+  --color-border-subtle: rgba(var(--rgb-hueso), 0.08);
+  --color-border-card: rgba(var(--rgb-hueso), 0.12);
+  --color-border-glow-rayo: rgba(var(--rgb-rayo), 0.4);
+  --color-border-glow-sancocho: rgba(var(--rgb-sancocho), 0.4);
+
+  /* Acentos (mapeados a paleta LADR para compatibilidad con componentes) */
+  --color-sancocho: #dc2626;  /* rojo fuego */
+  --color-rayo: #f59e0b;      /* oro principal LADR */
+  --color-cromo: #b0b3b8;     /* cromo medio */
+  --color-carmesi: #b45309;   /* bronce / oro profundo */
+  --color-hueso: #f5f5f7;     /* cromo claro */
+  --color-sangre: #7a0f12;
+  --color-success: #6bbf59;
+
+  /* Typography Colors */
+  --color-text-main: #f5f5f7;
+  --color-text-subtle: #d4d4d8;
+  --color-text-muted: #b0b3b8;
+  --color-text-dim: #71717a;
+
+  /* Fonts */
+  --font-heading: 'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Gradients */
+  --gradient-gold: linear-gradient(135deg, #fde047 0%, #f59e0b 50%, #b45309 100%);
+  --gradient-chrome: linear-gradient(180deg, #ffffff 0%, #d4d4d8 55%, #71717a 100%);
+  --gradient-fire: linear-gradient(135deg, #fde047 0%, #f97316 55%, #dc2626 100%);
+  --gradient-reverb: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+  --gradient-fuego: linear-gradient(135deg, #fde047 0%, #f97316 55%, #dc2626 100%);
+
+  /* Glows & Shadows */
+  --glow-rayo: 0 0 25px rgba(var(--rgb-rayo), 0.45);
+  --glow-sancocho: 0 0 25px rgba(var(--rgb-sancocho), 0.45);
+  --shadow-card: 0 16px 40px -10px rgba(0, 0, 0, 0.7);
+  --shadow-dropdown: 0 20px 48px -8px rgba(0, 0, 0, 0.85);
+
+  /* Border Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Layout Spacing */
+  --container-max-width: 1240px;
+  --nav-height: 76px;
+  --player-height: 80px;
+}
