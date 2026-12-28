@@ -1,7 +1,5 @@
 // src/lib/nav.ts
-// Registro central de navegación para Navbar, drawer móvil y Footer.
-
-import { albums, albumPath, albumMeta } from '../data/musicData';
+// Registro central de navegación para Los Amigos de Rubén (LADR).
 
 export interface NavChild {
   path: string;
@@ -22,37 +20,37 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   {
-    path: '/banda/',
-    title: 'Banda',
-    menuLabel: 'La Banda',
+    path: '/',
+    title: 'Comunidad',
+    menuLabel: 'Comunidad',
+    icon: '★',
+    group: 'main'
+  },
+  {
+    path: '/directores/',
+    title: 'Directores',
+    menuLabel: 'Directores',
+    icon: '👥',
+    group: 'main'
+  },
+  {
+    path: '/en-vivo/',
+    title: 'Eventos',
+    menuLabel: 'Eventos y Archivo',
     icon: '⚡',
     group: 'main'
   },
   {
-    path: '/discos/',
-    title: 'Discos',
-    menuLabel: 'Discos',
-    icon: '💿',
-    group: 'main',
-    children: albums.map((album) => ({
-      path: albumPath(album),
-      title: album.title,
-      menuLabel: album.title,
-      image: album.cover,
-      meta: albumMeta(album)
-    }))
-  },
-  {
-    path: '/en-vivo/',
-    title: 'En Vivo',
-    menuLabel: 'Conciertos & Toques',
-    icon: '🎟️',
-    group: 'main'
+    path: '/actas/',
+    title: 'Actas',
+    menuLabel: 'Actas y Transparencia',
+    icon: '📋',
+    group: 'pro'
   },
   {
     path: '/contacto/',
     title: 'Contacto',
-    menuLabel: 'Contacto & Booking',
+    menuLabel: 'Únete / Contacto',
     icon: '✉️',
     group: 'pro'
   }

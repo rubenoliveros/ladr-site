@@ -1,71 +1,36 @@
 ---
-// src/components/Navbar.astro
-import { bandData } from '../data/bandData';
+// src/components/Navbar.astro — Identidad LADR
+import { ladrData } from '../data/ladrData';
 import { navItems } from '../lib/nav';
 ---
 
 <nav class="navbar" id="mainNavbar" transition:persist="main-navbar">
   <div class="nav-container">
-    <a href="/" class="nav-brand" id="navBrandLink" data-route-link="/">
+    <a href="/" class="nav-brand" id="navBrandLink" data-route-link="/" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
       <img
-        src={bandData.images.logoText}
-        alt={bandData.name}
-        class="nav-brand-logo"
-        width="720"
-        height="292"
+        src={ladrData.logo}
+        alt={ladrData.name}
+        class="ladr-nav-logo"
+        width="44"
+        height="44"
       />
+      <span style="font-family:var(--font-heading);font-weight:900;letter-spacing:0.06em;color:var(--text-primary);font-size:1.1rem;">
+        {ladrData.shortName}
+      </span>
     </a>
 
     <div class="nav-menu" id="navDesktopMenu">
-      {navItems.map((r) =>
-        r.children ? (
-          <div class="nav-dropdown" data-dropdown>
-            <a
-              href={r.path}
-              class="nav-link nav-dropdown-toggle"
-              data-route-link={r.path}
-              aria-expanded="false"
-              aria-controls={`navDropdown-${r.path.replace(/\//g, '')}`}
-              aria-haspopup="true"
-            >
-              {r.title}
-              <svg
-                class="nav-dropdown-chevron"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="3"
-                aria-hidden="true"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </a>
-            <div class="nav-dropdown-menu" id={`navDropdown-${r.path.replace(/\//g, '')}`}>
-              {r.children.map((c) => (
-                <a href={c.path} class="nav-dropdown-item" data-route-link={c.path}>
-                  {c.image && <img src={c.image} alt="" width="48" height="48" />}
-                  <span>
-                    <span class="nav-dropdown-item-title">{c.menuLabel}</span>
-                    {c.meta && <span class="nav-dropdown-item-meta">{c.meta}</span>}
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <a href={r.path} class="nav-link" data-route-link={r.path}>
-            {r.title}
-          </a>
-        )
-      )}
+      {navItems.map((r) => (
+        <a href={r.path} class="nav-link" data-route-link={r.path}>
+          {r.title}
+        </a>
+      ))}
     </div>
 
     <div class="nav-actions">
-      <button class="btn btn-primary btn-sm" id="navBookingBtn" type="button">
-        <span>Contáctanos</span>
-      </button>
+      <a href="/contacto/" class="btn btn-primary btn-sm">
+        <span>Únete</span>
+      </a>
 
       <button
         class="nav-toggle-btn"
@@ -85,32 +50,19 @@ import { navItems } from '../lib/nav';
 
 <div class="mobile-drawer" id="mobileDrawer" transition:persist="mobile-drawer">
   {navItems.map((r) => (
-    <>
-      <a href={r.path} class="mobile-drawer-link" data-route-link={r.path} data-close-drawer>
-        {r.icon} {r.menuLabel}
-      </a>
-      {(r.children ?? []).map((c) => (
-        <a href={c.path} class="mobile-drawer-sublink" data-route-link={c.path} data-close-drawer>
-          {c.menuLabel}
-        </a>
-      ))}
-    </>
+    <a href={r.path} class="mobile-drawer-link" data-route-link={r.path} data-close-drawer>
+      {r.icon} {r.menuLabel}
+    </a>
   ))}
-  <button class="btn btn-primary" id="mobileBookingBtn" type="button" style="margin-top: 10px;">
-    <span>Contáctanos</span>
-  </button>
 </div>
 
 <script>
-  const win = window as Window & { __crNavInit?: boolean };
-  if (!win.__crNavInit) {
-    win.__crNavInit = true;
-
+  const win = window as Window & { __ladrNavInit?: boolean };
+  if (!win.__ladrNavInit) {
+    win.__ladrNavInit = true;
     const navbar = document.getElementById('mainNavbar');
     const toggleBtn = document.getElementById('navToggleBtn');
     const drawer = document.getElementById('mobileDrawer');
-    const navBookingBtn = document.getElementById('navBookingBtn');
-    const mobileBookingBtn = document.getElementById('mobileBookingBtn');
 
     const onScroll = () => {
       if (!navbar) return;
@@ -134,51 +86,7 @@ import { navItems } from '../lib/nav';
       link.addEventListener('click', () => setDrawerOpen(false));
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && drawer?.classList.contains('open')) {
-        setDrawerOpen(false);
-        toggleBtn?.focus();
-      }
-    });
-
-    const openBooking = () => {
-      setDrawerOpen(false);
-      document.getElementById('bookingModal')?.classList.add('open');
-    };
-
-    navBookingBtn?.addEventListener('click', openBooking);
-    mobileBookingBtn?.addEventListener('click', openBooking);
-
-    const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-dropdown]'));
-    const setDropdownOpen = (dropdown: HTMLElement, open: boolean) => {
-      dropdown.classList.toggle('open', open);
-      dropdown.querySelector('.nav-dropdown-toggle')?.setAttribute('aria-expanded', String(open));
-    };
-    const closeAllDropdowns = () => dropdowns.forEach((d) => setDropdownOpen(d, false));
-
-    dropdowns.forEach((dropdown) => {
-      const toggle = dropdown.querySelector<HTMLElement>('.nav-dropdown-toggle');
-      dropdown.addEventListener('mouseenter', () => setDropdownOpen(dropdown, true));
-      dropdown.addEventListener('focusin', () => setDropdownOpen(dropdown, true));
-      dropdown.addEventListener('mouseleave', () => setDropdownOpen(dropdown, false));
-      dropdown.addEventListener('focusout', (e) => {
-        if (!dropdown.contains(e.relatedTarget as Node | null)) setDropdownOpen(dropdown, false);
-      });
-      dropdown.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          setDropdownOpen(dropdown, false);
-          toggle?.focus();
-        }
-      });
-    });
-
-    document.addEventListener('click', (e) => {
-      const target = e.target as HTMLElement | null;
-      if (!target?.closest('[data-dropdown]')) closeAllDropdowns();
-    });
-
     document.addEventListener('astro:page-load', () => {
-      closeAllDropdowns();
       setDrawerOpen(false);
     });
   }

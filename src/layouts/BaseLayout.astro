@@ -8,6 +8,7 @@ import '../css/variables.css';
 import '../css/paletas-disco.css';
 import '../css/components.css';
 import '../css/main.css';
+import '../css/ladr.css';
 
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
@@ -31,9 +32,9 @@ export interface Props {
   jsonLd?: Record<string, unknown> | null;
 }
 
-const SITE_URL = 'https://cumbiareverb.com';
-const DEFAULT_OG_IMAGE = '/images/og-image.jpg';
-const DEFAULT_OG_ALT = 'Cumbia Reverb — Puro Rocanrol Sudaca desde Medellín, Colombia';
+const SITE_URL = 'https://ladr-site.ruben-oliveros.workers.dev';
+const DEFAULT_OG_IMAGE = '/images/logo/ladr-logo.jpg';
+const DEFAULT_OG_ALT = 'Los Amigos de Rubén (LADR) — Comunidad musical y cultural';
 
 const {
   title,
@@ -66,8 +67,8 @@ const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogI
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta name="keywords" content="Cumbia Reverb, Rocanrol Sudaca, Cumbia, Medellín, Booking Festivales" />
-    <meta name="author" content="Cumbia Reverb" />
+    <meta name="keywords" content="Los Amigos de Rubén, LADR, Comunidad musical, Proyectos culturales, Colombia" />
+    <meta name="author" content="Los Amigos de Rubén (LADR)" />
     <meta name="theme-color" content="#F59E0B" />
     {noindex ? (
       <meta name="robots" content="noindex" />
@@ -94,7 +95,7 @@ const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogI
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="Cumbia Reverb" />
+    <meta property="og:site_name" content="Los Amigos de Rubén (LADR)" />
     <meta property="og:locale" content="es_CO" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={ogTitle} />

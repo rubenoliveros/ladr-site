@@ -1,104 +1,114 @@
 ---
-// src/pages/index.astro
+// src/pages/index.astro — Home de Los Amigos de Rubén (LADR)
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import FollowSection from '../components/FollowSection.astro';
-import NextShow from '../components/NextShow.astro';
-import { bandData, isPending, BAND_STYLES } from '../data/bandData';
-import { latestAlbum as album, albumPath } from '../data/musicData';
-import { flag } from '../lib/flags';
-import { buildMusicGroupSchema } from '../lib/seo';
+import { ladrData } from '../data/ladrData';
+
+const ladrJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: ladrData.name,
+  alternateName: ladrData.shortName,
+  description: ladrData.tagline,
+  url: 'https://ladr-site.ruben-oliveros.workers.dev/',
+  logo: `https://ladr-site.ruben-oliveros.workers.dev${ladrData.logo}`
+};
 ---
 
 <BaseLayout
-  title="Cumbia Reverb | Sitio Oficial — Puro Rocanrol Sudaca 🇨🇴 🇦🇷 🇻🇪"
-  ogTitle="Cumbia Reverb | Sitio Oficial — Puro Rocanrol Sudaca"
-  description="Sitio oficial de Cumbia Reverb, banda de Medellín, Colombia, con músicos de Colombia, Argentina y Venezuela. Escucha nuestra música y cotiza presentaciones."
-  ogType="music.musician"
-  preloadImage="/images/logo/logo-full.webp"
-  jsonLd={buildMusicGroupSchema()}
+  title="Los Amigos de Rubén (LADR) | Comunidad Musical y Cultural"
+  description={ladrData.tagline}
+  preloadImage={ladrData.logo}
+  jsonLd={ladrJsonLd}
 >
-  <Hero />
+  <section class="ladr-hero">
+    <div class="container ladr-hero-inner">
+      <span class="ladr-badge">★ Comunidad abierta · PWA</span>
 
-  <FollowSection />
+      <div class="ladr-hero-logo-wrap">
+        <img
+          src={ladrData.logo}
+          alt={ladrData.name}
+          class="ladr-hero-logo"
+          width="340"
+          height="340"
+        />
+      </div>
 
-  <section class="section" id="la-banda">
-    <div class="ambient-glow ambient-magenta"></div>
+      <h1 class="ladr-hero-title">
+        Los Amigos de <span>Rubén</span>
+      </h1>
+
+      <p class="ladr-hero-lead">
+        {ladrData.mission}
+      </p>
+
+      <div class="ladr-hero-actions">
+        <a href="/directores/" class="btn btn-primary"><span>Conoce a los directores</span></a>
+        <a href="/en-vivo/" class="btn btn-secondary"><span>Eventos y archivo</span></a>
+        <a href="/actas/" class="btn btn-secondary"><span>Actas y transparencia</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="que-hacemos">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">La banda</span>
-        <h2 class="section-title">Puro <span class="text-reverb">rocanrol sudaca</span></h2>
+        <span class="section-tag">Qué queremos lograr</span>
+        <h2 class="section-title">Un proyecto para <span class="text-reverb">presentar y construir juntos</span></h2>
+        <p class="section-subtitle">{ladrData.vision}</p>
+      </div>
+
+      <div class="ladr-pillars-grid">
+        {ladrData.pillars.map((p) => (
+          <article class="ladr-card">
+            <span class="ladr-card-icon" aria-hidden="true">{p.icon}</span>
+            <h3 class="ladr-card-title">{p.title}</h3>
+            <p class="ladr-card-text">{p.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="directores">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Dirección de la comunidad</span>
+        <h2 class="section-title">Quiénes lideramos <span class="text-reverb">{ladrData.shortName}</span></h2>
         <p class="section-subtitle">
-          Canciones originales hechas por {bandData.members.length} músicos de Colombia, Argentina y Venezuela, desde {bandData.location}.
+          La comunidad está impulsada por tres directores comprometidos con la organización, los eventos y la transparencia.
         </p>
-        {!isPending(bandData.bio.summary) && (
-          <p class="section-subtitle">{bandData.bio.summary}</p>
-        )}
       </div>
 
-      <ul class="style-chips" aria-label="Estilo">
-        {BAND_STYLES.map((s) => (
-          <li class="style-chip">{s}</li>
-        ))}
-      </ul>
-
-      <div class="lineup">
-        {bandData.members.map((m) => (
-          <a href="/banda/" class="lineup-card card-glass">
-            <span class="lineup-flag"><Fragment set:html={flag(m.flag)} /></span>
-            <span class="lineup-name">{m.name}</span>
-            <span class="lineup-role">{m.role}</span>
-            <span class="lineup-country">{m.country}</span>
-          </a>
+      <div class="ladr-directors-grid">
+        {ladrData.directors.map((d) => (
+          <article class="ladr-card">
+            <div class="ladr-avatar" aria-hidden="true">{d.name.charAt(0)}</div>
+            <h3 class="ladr-card-title">{d.name}</h3>
+            <p class="ladr-role">{d.role}</p>
+            <p class="ladr-card-text">
+              {d.bio ?? 'Perfil en preparación.'}
+            </p>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section section-alt" id="el-disco">
-    <div class="container album-teaser">
-      <a href={albumPath(album)} class="album-teaser-cover-link" aria-label={`Ver el disco ${album.title}`}>
-        <img
-          src={album.cover}
-          alt={`Portada de ${album.title}`}
-          class="album-teaser-cover"
-          width="480"
-          height="480"
-          loading="lazy"
-        />
-      </a>
-      <div class="album-teaser-info">
-        <span class="section-tag">El disco</span>
-        <h2 class="album-teaser-title">{album.title}</h2>
-        <p class="album-hero-meta">
-          <span class="badge badge-cromo">{album.type}</span>
-          {album.year && <span class="disco-year">{album.year}</span>}
-          <span>{album.tracks.length} temas</span>
-          <span aria-hidden="true">·</span>
-          <span>{album.minutes} min</span>
+  <section class="section" id="transparencia">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Transparencia y normativa</span>
+        <h2 class="section-title">Actas y <span class="text-reverb">política de datos</span></h2>
+        <p class="section-subtitle">
+          Documentamos las decisiones clave de la comunidad y cuidamos los datos personales bajo la normativa colombiana (Ley 1581 de 2012).
         </p>
-        <div class="album-hero-actions">
-          <a href={albumPath(album)} class="btn btn-primary"><span>Conoce el disco</span></a>
-          {album.spotifyUrl && (
-            <a
-              href={album.spotifyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-secondary"
-              aria-label={`Escuchar ${album.title} en Spotify`}
-            >
-              <span>Spotify ↗</span>
-            </a>
-          )}
-          {album.youtubeMusicUrl && (
-            <a href={album.youtubeMusicUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <span>YouTube Music ↗</span>
-            </a>
-          )}
-        </div>
+      </div>
+
+      <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+        <a href="/actas/" class="btn btn-primary"><span>Ver actas públicas</span></a>
+        <a href="/privacidad/" class="btn btn-secondary"><span>Política de privacidad</span></a>
       </div>
     </div>
   </section>
-
-  <NextShow />
 </BaseLayout>

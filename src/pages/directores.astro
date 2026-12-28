@@ -1,0 +1,35 @@
+---
+// src/pages/directores.astro — Directores de la comunidad LADR
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ladrData } from '../data/ladrData';
+---
+
+<BaseLayout
+  title="Directores | Los Amigos de Rubén (LADR)"
+  description="Conoce a David, María y Rubén, directores de la comunidad Los Amigos de Rubén (LADR)."
+>
+  <section class="section" style="padding-top: calc(var(--nav-height) + 3rem);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Dirección</span>
+        <h1 class="section-title">Directores de <span class="text-reverb">{ladrData.shortName}</span></h1>
+        <p class="section-subtitle">
+          Equipo encargado de coordinar los proyectos vivos, los encuentros y la documentación comunitaria.
+        </p>
+      </div>
+
+      <div class="ladr-directors-grid">
+        {ladrData.directors.map((d) => (
+          <article class="ladr-card">
+            <div class="ladr-avatar" aria-hidden="true">{d.name.charAt(0)}</div>
+            <h2 class="ladr-card-title">{d.name}</h2>
+            <p class="ladr-role">{d.role}</p>
+            <p class="ladr-card-text">
+              {d.bio ?? 'Biografía pendiente por confirmar.'}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,49 @@
+---
+// src/pages/actas.astro — Actas y transparencia comunitaria (Colombia)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ladrData } from '../data/ladrData';
+---
+
+<BaseLayout
+  title="Actas y Transparencia | Los Amigos de Rubén (LADR)"
+  description="Registro de actas y lineamientos de transparencia comunitaria y protección de datos personales en Colombia (Ley 1581 de 2012)."
+>
+  <section class="section" style="padding-top: calc(var(--nav-height) + 3rem);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Gobernanza y transparencia</span>
+        <h1 class="section-title">Actas de la <span class="text-reverb">comunidad</span></h1>
+        <p class="section-subtitle">
+          Espacio dedicado al archivo público de actas, decisiones y lineamientos de {ladrData.name}.
+        </p>
+      </div>
+
+      <div style="display:grid;gap:1rem;max-width:860px;margin:0 auto 3rem;">
+        {ladrData.actas.map((acta) => (
+          <article class="ladr-acta-item">
+            <div>
+              <div class="ladr-acta-meta">{acta.type} · {acta.date}</div>
+              <h2 class="ladr-card-title" style="margin-bottom:0.35rem;">{acta.title}</h2>
+              <p class="ladr-card-text">{acta.summary}</p>
+            </div>
+            {acta.pdfUrl ? (
+              <a href={acta.pdfUrl} class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+                <span>Ver PDF</span>
+              </a>
+            ) : (
+              <span class="badge badge-cromo">Pendiente</span>
+            )}
+          </article>
+        ))}
+      </div>
+
+      <article class="ladr-card" style="max-width:860px;margin:0 auto;">
+        <h2 class="ladr-card-title">Protección de datos personales (Colombia)</h2>
+        <p class="ladr-card-text" style="margin-bottom:1rem;">
+          Los datos compartidos voluntariamente en formularios o espacios de la comunidad serán tratados conforme a la <strong>Ley 1581 de 2012</strong> y sus decretos reglamentarios en Colombia.
+        </p>
+        <a href="/privacidad/" class="btn btn-secondary btn-sm"><span>Leer política de privacidad</span></a>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
