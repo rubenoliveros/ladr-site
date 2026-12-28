@@ -1,16 +1,30 @@
 ---
-// src/pages/en-vivo.astro
+// src/pages/en-vivo.astro — Eventos y archivo de Los Amigos de Rubén (LADR)
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TourSection from '../components/TourSection.astro';
-import { buildEventsSchema } from '../lib/seo';
+import { ladrData } from '../data/ladrData';
 ---
 
 <BaseLayout
-  title="En Vivo | Cumbia Reverb"
-  description="Próximas fechas en vivo y archivo de presentaciones de Cumbia Reverb en Medellín, Antioquia y Colombia."
-  jsonLd={buildEventsSchema()}
+  title="Eventos y Archivo | Los Amigos de Rubén (LADR)"
+  description={`Próximos encuentros y archivo de eventos de ${ladrData.name}.`}
 >
-  <div class="page">
-    <TourSection />
-  </div>
+  <section class="section" style="padding-top: calc(var(--nav-height) + 3rem);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Agenda y archivo</span>
+        <h1 class="section-title">Eventos de <span class="text-reverb">{ladrData.shortName}</span></h1>
+        <p class="section-subtitle">
+          Próximos encuentros, proyectos vivos y archivo histórico de {ladrData.name}.
+        </p>
+      </div>
+
+      <article class="ladr-card" style="max-width:720px;margin:0 auto;text-align:center;padding:2.5rem 2rem;">
+        <span class="ladr-card-icon" aria-hidden="true" style="margin:0 auto 1rem;">⚡</span>
+        <h2 class="ladr-card-title">Próximamente</h2>
+        <p class="ladr-card-text">
+          Este espacio está listo para publicar las fechas y el archivo de eventos de {ladrData.name}.
+        </p>
+      </article>
+    </div>
+  </section>
 </BaseLayout>
