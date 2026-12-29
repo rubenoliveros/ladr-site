@@ -9,23 +9,44 @@
   overflow: hidden;
   border-bottom: 2px solid rgba(var(--rgb-rayo), 0.35);
   background:
-    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(253, 224, 71, 0.38), rgba(245, 158, 11, 0.22) 40%, transparent 75%),
-    radial-gradient(ellipse 65% 55% at 85% 40%, rgba(249, 115, 22, 0.22), transparent 72%),
-    radial-gradient(ellipse 60% 50% at 15% 75%, rgba(245, 158, 11, 0.16), transparent 72%),
-    linear-gradient(180deg, #3c4152 0%, #2f3340 100%);
+    radial-gradient(ellipse 85% 65% at 50% 0%, rgba(253, 224, 71, 0.42), rgba(245, 158, 11, 0.18) 42%, transparent 76%),
+    radial-gradient(ellipse 55% 45% at 88% 35%, rgba(249, 115, 22, 0.16), transparent 72%),
+    radial-gradient(ellipse 55% 45% at 12% 80%, rgba(245, 158, 11, 0.14), transparent 72%),
+    linear-gradient(180deg, #fffdf8 0%, #f7f4ee 100%);
 }
 
 .navbar {
-  background: linear-gradient(90deg, rgba(64, 70, 87, 0.92) 0%, rgba(56, 61, 76, 0.92) 50%, rgba(64, 70, 87, 0.92) 100%);
-  border-bottom: 2px solid rgba(var(--rgb-rayo), 0.45);
+  background: rgba(255, 253, 248, 0.9);
+  border-bottom: 2px solid rgba(var(--rgb-rayo), 0.35);
   backdrop-filter: blur(12px);
+}
+
+.navbar .nav-link {
+  color: #2f3340;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: #b45309;
 }
 
 .footer {
   background:
-    radial-gradient(ellipse 80% 90% at 50% 100%, rgba(245, 158, 11, 0.22), transparent 70%),
-    linear-gradient(180deg, #353a49 0%, #2a2e3a 100%);
-  border-top: 2px solid rgba(var(--rgb-rayo), 0.45);
+    radial-gradient(ellipse 85% 95% at 50% 100%, rgba(253, 224, 71, 0.28), rgba(245, 158, 11, 0.1) 50%, transparent 78%),
+    linear-gradient(180deg, #f3efe6 0%, #e9e2d4 100%);
+  border-top: 2px solid rgba(var(--rgb-rayo), 0.35);
+  color: #1b1d24;
+}
+
+.footer .footer-heading,
+.footer .footer-brand-title {
+  color: #1b1d24;
+}
+
+.footer .footer-brand-bio,
+.footer .footer-link,
+.footer .footer-bottom {
+  color: #4a4f5c;
 }
 
 /* Scroll-spy vertical side ribbon (desktop) */
@@ -140,10 +161,7 @@
   font-weight: 900;
   line-height: 1.08;
   letter-spacing: -0.02em;
-  background: var(--gradient-chrome);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #1b1d24;
 }
 
 .ladr-hero-title span {
