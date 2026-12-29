@@ -3,18 +3,18 @@
    ========================================================================== */
 
 :root {
-  /* Paleta oficial LADR (ver PALETA.md): gris grafito cálido, cromo, dorado y fuego. */
-  --color-bg-primary: #22242c;
-  --color-bg-secondary: #2a2d37;
-  --color-bg-surface: #303440;
-  --color-bg-surface-elevated: #3a3e4c;
+  /* Paleta oficial LADR (ver PALETA.md): gris plata cálido, cromo, dorado vibrante y fuego. */
+  --color-bg-primary: #2f3340;
+  --color-bg-secondary: #383d4c;
+  --color-bg-surface: #404657;
+  --color-bg-surface-elevated: #4b5266;
 
   /* Tokens LADR */
-  --bg-primary: #22242c;
-  --bg-surface: #303440;
-  --border-subtle: #434857;
-  --text-primary: #f8f8fa;
-  --text-secondary: #d1d5db;
+  --bg-primary: #2f3340;
+  --bg-surface: #404657;
+  --border-subtle: #575f75;
+  --text-primary: #ffffff;
+  --text-secondary: #e2e5ec;
   --accent-gold-light: #fde047;
   --accent-gold: #f59e0b;
   --accent-gold-dark: #b45309;
@@ -26,13 +26,13 @@
   --rgb-sancocho: 220, 38, 38;
   --rgb-cromo: 176, 179, 184;
   --rgb-hueso: 245, 245, 247;
-  --rgb-bg: 34, 36, 44;
+  --rgb-bg: 47, 51, 64;
   --rgb-success: 107, 191, 89;
 
   /* Glassmorphism Surfaces */
-  --color-bg-glass: rgba(34, 36, 44, 0.88);
-  --color-bg-glass-card: rgba(48, 52, 64, 0.82);
-  --color-bg-glass-hover: rgba(58, 62, 76, 0.92);
+  --color-bg-glass: rgba(47, 51, 64, 0.88);
+  --color-bg-glass-card: rgba(64, 70, 87, 0.86);
+  --color-bg-glass-hover: rgba(75, 82, 102, 0.94);
   --color-border-subtle: rgba(var(--rgb-hueso), 0.08);
   --color-border-card: rgba(var(--rgb-hueso), 0.12);
   --color-border-glow-rayo: rgba(var(--rgb-rayo), 0.4);

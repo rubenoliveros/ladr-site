@@ -20,7 +20,26 @@ const ladrJsonLd = {
   preloadImage={ladrData.logo}
   jsonLd={ladrJsonLd}
 >
-  <section class="ladr-hero">
+  <nav class="ladr-side-nav" aria-label="Secciones de la página">
+    <a href="#inicio" class="ladr-side-link active" data-side-link="inicio">
+      <span>Inicio</span>
+      <span class="ladr-side-dot" aria-hidden="true"></span>
+    </a>
+    <a href="#que-hacemos" class="ladr-side-link" data-side-link="que-hacemos">
+      <span>Qué hacemos</span>
+      <span class="ladr-side-dot" aria-hidden="true"></span>
+    </a>
+    <a href="#directores" class="ladr-side-link" data-side-link="directores">
+      <span>Directores</span>
+      <span class="ladr-side-dot" aria-hidden="true"></span>
+    </a>
+    <a href="#transparencia" class="ladr-side-link" data-side-link="transparencia">
+      <span>Actas</span>
+      <span class="ladr-side-dot" aria-hidden="true"></span>
+    </a>
+  </nav>
+
+  <section class="ladr-hero" id="inicio">
     <div class="container ladr-hero-inner">
       <span class="ladr-badge">★ Comunidad abierta · PWA</span>
 
@@ -111,4 +130,29 @@ const ladrJsonLd = {
       </div>
     </div>
   </section>
+
+  <script>
+    const initSideSpy = () => {
+      const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-side-link]'));
+      if (!links.length) return;
+      const sections = links
+        .map((l) => document.getElementById(l.dataset.sideLink || ''))
+        .filter((el): el is HTMLElement => Boolean(el));
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.find((e) => e.isIntersecting);
+          if (!visible?.target.id) return;
+          links.forEach((l) => {
+            l.classList.toggle('active', l.dataset.sideLink === visible.target.id);
+          });
+        },
+        { rootMargin: '-35% 0px -50% 0px', threshold: 0 }
+      );
+      sections.forEach((s) => observer.observe(s));
+      document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
+    };
+    initSideSpy();
+    document.addEventListener('astro:page-load', initSideSpy);
+  </script>
 </BaseLayout>
