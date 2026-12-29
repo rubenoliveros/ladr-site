@@ -6,7 +6,7 @@ import { navItems } from '../lib/nav';
 
 <nav class="navbar" id="mainNavbar" transition:persist="main-navbar">
   <div class="nav-container">
-    <a href="/" class="nav-brand" id="navBrandLink" data-route-link="/" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+    <a href="/" class="nav-brand" id="navBrandLink" data-route-link="/" style="display:flex;align-items:center;text-decoration:none;">
       <img
         src={ladrData.logo}
         alt={ladrData.name}
@@ -14,9 +14,6 @@ import { navItems } from '../lib/nav';
         width="108"
         height="36"
       />
-      <span style="font-family:var(--font-heading);font-weight:900;letter-spacing:0.06em;color:var(--text-primary);font-size:1.1rem;">
-        {ladrData.shortName}
-      </span>
     </a>
 
     <div class="nav-menu" id="navDesktopMenu">

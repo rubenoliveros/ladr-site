@@ -1,111 +1,51 @@
 ---
-// src/pages/contacto.astro
+// src/pages/contacto.astro — Contacto y participación en la comunidad LADR
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { bandData } from '../data/bandData';
-import { getSocialLinks, socialIcon } from '../lib/socialIcons';
-
-const bookingEmail = bandData.social.email;
-const pressEmail = bandData.contacts.find((c) => c.id === 'prensa')?.email ?? bookingEmail;
-const socialLinks = getSocialLinks(['instagram', 'youtube', 'spotify', 'youtube-music', 'tiktok']);
+import { ladrData } from '../data/ladrData';
 ---
 
 <BaseLayout
-  title="Contacto | Cumbia Reverb"
-  description="Booking para festivales, giras y grandes escenarios, comunidad Cumbia Reverb y prensa."
+  title="Contacto y Comunidad | Los Amigos de Rubén (LADR)"
+  description={`Únete a la comunidad ${ladrData.name}, invítanos a tu festival o escríbenos para prensa y grabaciones.`}
 >
-  <div class="page">
-    <section class="section" id="contacto">
-      <div class="ambient-glow ambient-magenta"></div>
-
-      <div class="container" style="position: relative; z-index: 2;">
-        <div class="section-header">
-          <span class="section-tag">BOOKING · COMUNIDAD · PRENSA</span>
-          <h1 class="section-title">
-            <span>Hagamos ruido</span>
-            <span class="text-reverb">en grande</span>
-          </h1>
-          <p class="section-subtitle">
-            Desde {bandData.location} para Colombia y donde nos inviten. Elige el canal directo según lo que estés armando.
-          </p>
-        </div>
-
-        <div class="contact-stack">
-          <article class="contact-hero-card card-glass">
-            <div class="contact-hero-main">
-              <span class="badge badge-sancocho">BOOKING &amp; PRODUCCIÓN</span>
-              <h2 class="contact-hero-title">Invítanos a tu festival, gira o gran escenario</h2>
-              <p class="contact-card-desc">
-                Llevamos nuestro show completo a festivales, salas de conciertos, teatros, giras compartidas con otras bandas y eventos culturales o de marca.
-              </p>
-              <ul class="contact-format-chips" aria-label="Formatos de presentación">
-                <li class="contact-format-chip">Festivales</li>
-                <li class="contact-format-chip">Salas y Teatros</li>
-                <li class="contact-format-chip">Giras Compartidas</li>
-                <li class="contact-format-chip">Eventos Culturales</li>
-                <li class="contact-format-chip">Eventos de Marca</li>
-              </ul>
-            </div>
-
-            <div class="contact-hero-actions">
-              <button type="button" class="btn btn-primary" data-open-booking>
-                <span>Proponer una fecha</span>
-              </button>
-              <a href="/press/CumbiaReverb_EPK.pdf" download="CumbiaReverb_EPK.pdf" rel="nofollow" class="btn btn-secondary btn-sm">
-                <span>Descargar EPK (PDF)</span>
-              </a>
-              <a href={`mailto:${bookingEmail}`} class="btn btn-secondary btn-sm">
-                <span>{bookingEmail}</span>
-              </a>
-            </div>
-          </article>
-
-          <div class="contact-secondary-grid">
-            <article class="contact-secondary-card card-glass">
-              <span class="badge badge-cromo">COMUNIDAD</span>
-              <h2 class="contact-card-title">Sé parte de la lista</h2>
-              <p class="contact-card-desc">
-                Se vienen cositas. Recibe primero anuncios de lanzamientos, fechas en vivo y preventas antes de que salgan en redes.
-              </p>
-              <div class="contact-card-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-open-community>
-                  <span>Unirme a la comunidad</span>
-                </button>
-              </div>
-            </article>
-
-            <article class="contact-secondary-card card-glass">
-              <span class="badge badge-cromo">PRENSA &amp; MEDIOS</span>
-              <h2 class="contact-card-title">Prensa, radio y sesiones</h2>
-              <p class="contact-card-desc">
-                Entrevistas, reseñas, cobertura de festivales, fotografía y material oficial.
-              </p>
-              <div class="contact-card-actions">
-                <a href={`mailto:${pressEmail}`} class="btn btn-secondary btn-sm">
-                  <span>{pressEmail}</span>
-                </a>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="contact-social">
-          <p>También estamos en</p>
-          <div class="contact-social-icons">
-            {socialLinks.map((n) => (
-              <a
-                href={n.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="contact-social-icon"
-                title={n.label}
-                aria-label={n.label}
-              >
-                <Fragment set:html={socialIcon(n.name, 22)} />
-              </a>
-            ))}
-          </div>
-        </div>
+  <section class="section" style="padding-top: calc(var(--nav-height) + 3rem);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Participa y conecta</span>
+        <h1 class="section-title">Únete a la <span class="text-reverb">comunidad</span></h1>
+        <p class="section-subtitle">
+          Elige cómo quieres conectar con {ladrData.name}. Canales oficiales y formulario próximamente.
+        </p>
       </div>
-    </section>
-  </div>
+
+      <div class="ladr-contact-grid">
+        <article class="ladr-card" style="border-color: rgba(var(--rgb-rayo), 0.55); display:flex; flex-direction:column;">
+          <span class="ladr-card-icon" aria-hidden="true">★</span>
+          <h2 class="ladr-card-title">Unirse a la comunidad</h2>
+          <p class="ladr-card-text" style="flex:1; margin-bottom:1.25rem;">
+            Participa en los proyectos vivos, entérate de encuentros y forma parte activa de {ladrData.name}.
+          </p>
+          <span class="badge badge-cromo" style="align-self:flex-start;">Próximamente</span>
+        </article>
+
+        <article class="ladr-card" style="display:flex; flex-direction:column;">
+          <span class="ladr-card-icon" aria-hidden="true">⚡</span>
+          <h2 class="ladr-card-title">Invítanos a tu festival o evento</h2>
+          <p class="ladr-card-text" style="flex:1; margin-bottom:1.25rem;">
+            ¿Organizas un festival, encuentro cultural o propuesta en vivo? Cuéntanos tu idea para armarlo juntos.
+          </p>
+          <span class="badge badge-cromo" style="align-self:flex-start;">Canal por definir</span>
+        </article>
+
+        <article class="ladr-card" style="display:flex; flex-direction:column;">
+          <span class="ladr-card-icon" aria-hidden="true">🎙️</span>
+          <h2 class="ladr-card-title">Prensa y grabaciones</h2>
+          <p class="ladr-card-text" style="flex:1; margin-bottom:1.25rem;">
+            Sesiones, entrevistas y colaboraciones audiovisuales. El EPK y el material de prensa de LADR están en preparación.
+          </p>
+          <span class="badge badge-cromo" style="align-self:flex-start;">EPK en preparación</span>
+        </article>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

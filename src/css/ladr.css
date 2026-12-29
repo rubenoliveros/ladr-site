@@ -9,9 +9,31 @@
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
   background:
-    radial-gradient(ellipse 75% 60% at 50% 10%, rgba(var(--rgb-rayo), 0.2), transparent 72%),
-    radial-gradient(ellipse 50% 45% at 85% 35%, rgba(var(--rgb-sancocho), 0.12), transparent 72%),
-    var(--bg-primary);
+    radial-gradient(ellipse 80% 65% at 50% 8%, rgba(var(--rgb-rayo), 0.24), transparent 72%),
+    radial-gradient(ellipse 55% 45% at 85% 35%, rgba(var(--rgb-sancocho), 0.14), transparent 72%),
+    linear-gradient(180deg, #2b2e38 0%, #22242c 100%);
+}
+
+.navbar {
+  background: rgba(34, 36, 44, 0.88);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.footer {
+  background: #1c1e26;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ladr-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 860px) {
+  .ladr-contact-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .ladr-hero-inner {
