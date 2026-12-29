@@ -56,21 +56,21 @@ export const ladrData = {
     {
       id: 'david',
       name: 'David',
-      role: 'Director de la comunidad',
+      role: 'Director',
       bio: null,
       photo: null
     },
     {
       id: 'maria',
       name: 'María',
-      role: 'Directora de la comunidad',
+      role: 'Director',
       bio: null,
       photo: null
     },
     {
       id: 'ruben',
       name: 'Rubén',
-      role: 'Director de la comunidad',
+      role: 'Director',
       bio: null,
       photo: null
     }
