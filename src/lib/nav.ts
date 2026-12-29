@@ -1,5 +1,5 @@
 // src/lib/nav.ts
-// Registro central de navegación para Los Amigos de Rubén (LADR).
+// Navegación principal de Los Amigos de Rubén (LADR).
 
 export interface NavChild {
   path: string;
@@ -15,43 +15,49 @@ export interface NavItem {
   menuLabel: string;
   icon: string;
   group: 'main' | 'pro';
+  sectionId?: string;
   children?: NavChild[];
 }
 
 export const navItems: NavItem[] = [
   {
-    path: '/',
-    title: 'Comunidad',
-    menuLabel: 'Comunidad',
+    path: '/#inicio',
+    title: 'Inicio',
+    menuLabel: 'Inicio',
     icon: '★',
-    group: 'main'
+    group: 'main',
+    sectionId: 'inicio'
   },
   {
-    path: '/directores/',
+    path: '/#que-hacemos',
+    title: 'Qué hacemos',
+    menuLabel: 'Qué hacemos',
+    icon: '⚡',
+    group: 'main',
+    sectionId: 'que-hacemos'
+  },
+  {
+    path: '/#directores',
     title: 'Directores',
     menuLabel: 'Directores',
     icon: '👥',
-    group: 'main'
+    group: 'main',
+    sectionId: 'directores'
   },
   {
-    path: '/en-vivo/',
-    title: 'Eventos',
-    menuLabel: 'Eventos y Archivo',
-    icon: '⚡',
-    group: 'main'
-  },
-  {
-    path: '/actas/',
-    title: 'Actas',
+    path: '/#transparencia',
+    title: 'Transparencia',
     menuLabel: 'Actas y Transparencia',
     icon: '📋',
-    group: 'pro'
+    group: 'pro',
+    sectionId: 'transparencia'
   },
   {
-    path: '/contacto/',
+    path: '/#contacto',
     title: 'Contacto',
-    menuLabel: 'Únete / Contacto',
+    menuLabel: 'Contacto',
     icon: '✉️',
-    group: 'pro'
+    group: 'pro',
+    sectionId: 'contacto'
   }
 ];

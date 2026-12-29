@@ -20,25 +20,6 @@ const ladrJsonLd = {
   preloadImage={ladrData.logo}
   jsonLd={ladrJsonLd}
 >
-  <nav class="ladr-side-nav" aria-label="Secciones de la página">
-    <a href="#inicio" class="ladr-side-link active" data-side-link="inicio">
-      <span>Inicio</span>
-      <span class="ladr-side-dot" aria-hidden="true"></span>
-    </a>
-    <a href="#que-hacemos" class="ladr-side-link" data-side-link="que-hacemos">
-      <span>Qué hacemos</span>
-      <span class="ladr-side-dot" aria-hidden="true"></span>
-    </a>
-    <a href="#directores" class="ladr-side-link" data-side-link="directores">
-      <span>Directores</span>
-      <span class="ladr-side-dot" aria-hidden="true"></span>
-    </a>
-    <a href="#transparencia" class="ladr-side-link" data-side-link="transparencia">
-      <span>Actas</span>
-      <span class="ladr-side-dot" aria-hidden="true"></span>
-    </a>
-  </nav>
-
   <section class="ladr-hero" id="inicio">
     <div class="container ladr-hero-inner">
       <span class="ladr-badge">★ Comunidad abierta · PWA</span>
@@ -131,28 +112,75 @@ const ladrJsonLd = {
     </div>
   </section>
 
+  <section class="section section-alt" id="contacto">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Participa y conecta</span>
+        <h2 class="section-title">Únete a la <span class="text-reverb">comunidad</span></h2>
+        <p class="section-subtitle">
+          Elige cómo quieres conectar con {ladrData.name}. Canales oficiales y formulario próximamente.
+        </p>
+      </div>
+
+      <div class="ladr-contact-grid">
+        <article class="ladr-card" style="border-color: rgba(var(--rgb-rayo), 0.55); display:flex; flex-direction:column;">
+          <span class="ladr-card-icon" aria-hidden="true">★</span>
+          <h3 class="ladr-card-title">Unirse a la comunidad</h3>
+          <p class="ladr-card-text" style="flex:1; margin-bottom:1.25rem;">
+            Participa en los proyectos vivos, entérate de encuentros y forma parte activa de {ladrData.name}.
+          </p>
+          <span class="badge badge-cromo" style="align-self:flex-start;">Próximamente</span>
+        </article>
+
+        <article class="ladr-card" style="display:flex; flex-direction:column;">
+          <span class="ladr-card-icon" aria-hidden="true">⚡</span>
+          <h3 class="ladr-card-title">Invítanos a tu festival o evento</h3>
+          <p class="ladr-card-text" style="flex:1; margin-bottom:1.25rem;">
+            ¿Organizas un festival, encuentro cultural o propuesta en vivo? Cuéntanos tu idea para armarlo juntos.
+          </p>
+          <span class="badge badge-cromo" style="align-self:flex-start;">Canal por definir</span>
+        </article>
+
+        <article class="ladr-card" style="display:flex; flex-direction:column;">
+          <span class="ladr-card-icon" aria-hidden="true">🎙️</span>
+          <h3 class="ladr-card-title">Prensa y grabaciones</h3>
+          <p class="ladr-card-text" style="flex:1; margin-bottom:1.25rem;">
+            Sesiones, entrevistas y colaboraciones audiovisuales. El EPK y el material de prensa de LADR están en preparación.
+          </p>
+          <span class="badge badge-cromo" style="align-self:flex-start;">EPK en preparación</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <script>
-    const initSideSpy = () => {
-      const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-side-link]'));
+    const initNavSpy = () => {
+      const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-section]'));
       if (!links.length) return;
       const sections = links
-        .map((l) => document.getElementById(l.dataset.sideLink || ''))
+        .map((l) => document.getElementById(l.dataset.navSection || ''))
         .filter((el): el is HTMLElement => Boolean(el));
+      if (!sections.length) return;
+
+      const setActive = (id: string) => {
+        links.forEach((l) => {
+          l.classList.toggle('active', l.dataset.navSection === id);
+        });
+      };
+
+      setActive(sections[0].id);
 
       const observer = new IntersectionObserver(
         (entries) => {
           const visible = entries.find((e) => e.isIntersecting);
-          if (!visible?.target.id) return;
-          links.forEach((l) => {
-            l.classList.toggle('active', l.dataset.sideLink === visible.target.id);
-          });
+          if (visible?.target.id) setActive(visible.target.id);
         },
-        { rootMargin: '-35% 0px -50% 0px', threshold: 0 }
+        { rootMargin: '-30% 0px -55% 0px', threshold: 0 }
       );
       sections.forEach((s) => observer.observe(s));
       document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
     };
-    initSideSpy();
-    document.addEventListener('astro:page-load', initSideSpy);
+    initNavSpy();
+    document.addEventListener('astro:page-load', initNavSpy);
   </script>
 </BaseLayout>

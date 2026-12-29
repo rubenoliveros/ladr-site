@@ -18,14 +18,19 @@ import { navItems } from '../lib/nav';
 
     <div class="nav-menu" id="navDesktopMenu">
       {navItems.map((r) => (
-        <a href={r.path} class="nav-link" data-route-link={r.path}>
+        <a
+          href={r.path}
+          class="nav-link"
+          data-route-link={r.path}
+          data-nav-section={r.sectionId}
+        >
           {r.title}
         </a>
       ))}
     </div>
 
     <div class="nav-actions">
-      <a href="/contacto/" class="btn btn-primary btn-sm">
+      <a href="/#contacto" class="btn btn-primary btn-sm">
         <span>Únete</span>
       </a>
 
