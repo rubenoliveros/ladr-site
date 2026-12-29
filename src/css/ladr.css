@@ -18,11 +18,11 @@
 
 .ladr-aurora-band {
   position: absolute;
-  width: 75vw;
-  height: 55vh;
+  width: 78vw;
+  height: 58vh;
   border-radius: 9999px;
-  filter: blur(70px);
-  opacity: 0.42;
+  filter: blur(55px);
+  opacity: 0.58;
   will-change: transform;
 }
 
@@ -101,6 +101,11 @@
 .footer {
   position: relative;
   z-index: 1;
+}
+
+#pageOutlet .section,
+#pageOutlet .section-alt {
+  background: transparent;
 }
 
 .ladr-hero {
