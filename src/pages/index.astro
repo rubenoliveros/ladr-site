@@ -50,15 +50,21 @@ const ladrJsonLd = {
     </div>
   </section>
 
-  <section class="section" id="comunidad" style="padding-top:3.5rem;padding-bottom:3.5rem;">
+  <section class="section" id="comunidad" style="padding-top:3rem;padding-bottom:3rem;">
     <div class="container">
-      <article class="ladr-card" style="max-width:860px;margin:0 auto;text-align:center;padding:2.5rem 2rem;border-color:rgba(var(--rgb-rayo), 0.45);">
-        <span class="section-tag">Sumarse</span>
-        <h2 class="section-title" style="margin-bottom:0.75rem;">Haz parte de la <span class="text-reverb">comunidad</span></h2>
-        <p class="ladr-card-text" style="max-width:620px;margin:0 auto 1.5rem;">
-          Mientras construimos la futura app de {ladrData.shortName}, este es el punto de encuentro para conocer el proyecto, seguir las decisiones y sumarte a lo que viene.
-        </p>
-        <a href="#contacto" class="btn btn-primary"><span>Quiero unirme</span></a>
+      <article class="ladr-card" style="max-width:960px;margin:0 auto;padding:2.75rem 2.5rem;background:#10233f;border:1px solid #10233f;border-left:5px solid #b45309;color:#ffffff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
+        <div style="flex:1 1 420px;text-align:left;">
+          <span class="badge" style="background:rgba(255,255,255,0.12);color:#fde68a;border:1px solid rgba(253,230,138,0.35);margin-bottom:0.85rem;display:inline-flex;">App comunitaria</span>
+          <h2 class="section-title" style="color:#ffffff;margin-bottom:0.6rem;text-align:left;">Haz parte de la comunidad</h2>
+          <p style="color:#cbd5e1;font-size:1rem;line-height:1.6;margin:0;">
+            La app de {ladrData.shortName} será el espacio para miembros, votaciones y seguimiento de proyectos. Muy pronto estará disponible.
+          </p>
+        </div>
+        <div style="flex:0 0 auto;">
+          <span class="btn btn-primary" style="background:#b45309;border-color:#b45309;color:#ffffff;cursor:default;">
+            <span>Quiero unirme (App pronto)</span>
+          </span>
+        </div>
       </article>
     </div>
   </section>
@@ -174,13 +180,17 @@ const ladrJsonLd = {
       </div>
 
       <div class="ladr-contact-grid">
-        <article class="ladr-card" style="border-color: rgba(var(--rgb-rayo), 0.55); display:flex; flex-direction:column;">
+        <article class="ladr-card" style="border-top: 3px solid #10233f; display:flex; flex-direction:column;">
           <span class="ladr-card-icon" aria-hidden="true">★</span>
-          <h3 class="ladr-card-title">Unirse a la comunidad</h3>
+          <h3 class="ladr-card-title">Entérate de nosotros</h3>
           <p class="ladr-card-text" style="flex:1; margin-bottom:1.25rem;">
-            Participa en los proyectos vivos, entérate de encuentros y forma parte activa de {ladrData.name}.
+            Síguenos en nuestras redes oficiales para novedades, encuentros y lanzamientos de {ladrData.name}.
           </p>
-          <span class="badge badge-cromo" style="align-self:flex-start;">Próximamente</span>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <span class="badge badge-cromo">Instagram</span>
+            <span class="badge badge-cromo">YouTube</span>
+            <span class="badge badge-cromo">Facebook</span>
+          </div>
         </article>
 
         <article class="ladr-card" style="display:flex; flex-direction:column;">
