@@ -15,19 +15,17 @@ const ladrJsonLd = {
 ---
 
 <BaseLayout
-  title="Los Amigos de Rubén (LADR) | Comunidad Musical y Cultural"
+  title="LADR | Comunidad Musical y Cultural"
   description={ladrData.tagline}
   preloadImage={ladrData.logo}
   jsonLd={ladrJsonLd}
 >
   <section class="ladr-hero" id="inicio">
     <div class="container ladr-hero-inner">
-      <span class="ladr-badge">★ Comunidad abierta · PWA</span>
-
       <div class="ladr-hero-logo-wrap">
         <img
           src={ladrData.logo}
-          alt={ladrData.name}
+          alt={ladrData.shortName}
           class="ladr-hero-logo"
           width="340"
           height="340"
@@ -35,7 +33,7 @@ const ladrJsonLd = {
       </div>
 
       <h1 class="ladr-hero-title">
-        Los Amigos de <span>Rubén</span>
+        <span>{ladrData.shortName}</span>
       </h1>
 
       <p class="ladr-hero-lead">
@@ -175,7 +173,7 @@ const ladrJsonLd = {
         <span class="section-tag">Participa y conecta</span>
         <h2 class="section-title">Únete a la <span class="text-reverb">comunidad</span></h2>
         <p class="section-subtitle">
-          Elige cómo quieres conectar con {ladrData.name}. Canales oficiales y formulario próximamente.
+          Elige cómo quieres conectar con {ladrData.shortName}. Canales oficiales y formulario próximamente.
         </p>
       </div>
 
@@ -184,7 +182,7 @@ const ladrJsonLd = {
           <span class="ladr-card-icon" aria-hidden="true">★</span>
           <h3 class="ladr-card-title">Entérate de nosotros</h3>
           <p class="ladr-card-text" style="flex:1; margin-bottom:1.25rem;">
-            Síguenos en nuestras redes oficiales para novedades, encuentros y lanzamientos de {ladrData.name}.
+            Síguenos en nuestras redes oficiales para novedades, encuentros y lanzamientos de {ladrData.shortName}.
           </p>
           <div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;">
             <span class="badge badge-cromo">Instagram</span>
