@@ -20,15 +20,6 @@ const ladrJsonLd = {
   preloadImage={ladrData.logo}
   jsonLd={ladrJsonLd}
 >
-  <div class="ladr-aurora-bg" aria-hidden="true">
-    <div class="ladr-aurora-band ladr-aurora-gold"></div>
-    <div class="ladr-aurora-band ladr-aurora-white-1"></div>
-    <div class="ladr-aurora-band ladr-aurora-orange"></div>
-    <div class="ladr-aurora-band ladr-aurora-white-2"></div>
-    <div class="ladr-aurora-band ladr-aurora-red"></div>
-    <div class="ladr-aurora-band ladr-aurora-chrome"></div>
-  </div>
-
   <section class="ladr-hero" id="inicio">
     <div class="container ladr-hero-inner">
       <span class="ladr-badge">★ Comunidad abierta · PWA</span>
@@ -109,7 +100,7 @@ const ladrJsonLd = {
             <h3 class="ladr-card-title">{d.name}</h3>
             <p class="ladr-role">{d.role}</p>
             <p class="ladr-card-text">
-              {d.bio ?? 'Perfil en preparación.'}
+              {d.bio ?? 'Biografía pendiente por confirmar.'}
             </p>
           </article>
         ))}

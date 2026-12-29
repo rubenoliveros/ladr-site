@@ -21,8 +21,8 @@
   width: 78vw;
   height: 58vh;
   border-radius: 9999px;
-  filter: blur(55px);
-  opacity: 0.58;
+  filter: blur(45px);
+  opacity: 0.62;
   will-change: transform;
 }
 
@@ -30,7 +30,7 @@
   top: -12vh;
   left: -10vw;
   background: radial-gradient(circle, #fde047 0%, #f59e0b 55%, rgba(255, 255, 255, 0) 80%);
-  animation: ladr-drift-1 22s ease-in-out infinite alternate;
+  animation: ladr-drift-1 14s ease-in-out infinite alternate;
 }
 
 .ladr-aurora-white-1 {
@@ -39,7 +39,7 @@
   width: 60vw;
   height: 40vh;
   opacity: 0.9;
-  filter: blur(45px);
+  filter: blur(40px);
   background: radial-gradient(circle, #ffffff 0%, #ffffff 60%, rgba(255, 255, 255, 0) 100%);
 }
 
@@ -47,7 +47,7 @@
   top: 28vh;
   right: -12vw;
   background: radial-gradient(circle, #f97316 0%, #f59e0b 50%, rgba(255, 255, 255, 0) 80%);
-  animation: ladr-drift-2 26s ease-in-out infinite alternate;
+  animation: ladr-drift-2 17s ease-in-out infinite alternate;
 }
 
 .ladr-aurora-white-2 {
@@ -56,24 +56,24 @@
   width: 65vw;
   height: 42vh;
   opacity: 0.92;
-  filter: blur(45px);
+  filter: blur(40px);
   background: radial-gradient(circle, #ffffff 0%, #ffffff 60%, rgba(255, 255, 255, 0) 100%);
 }
 
 .ladr-aurora-red {
   bottom: -14vh;
   left: -8vw;
-  opacity: 0.28;
+  opacity: 0.34;
   background: radial-gradient(circle, #dc2626 0%, #f97316 55%, rgba(255, 255, 255, 0) 80%);
-  animation: ladr-drift-3 24s ease-in-out infinite alternate;
+  animation: ladr-drift-3 16s ease-in-out infinite alternate;
 }
 
 .ladr-aurora-chrome {
   bottom: 6vh;
   right: 10vw;
-  opacity: 0.35;
+  opacity: 0.38;
   background: radial-gradient(circle, #d4d4d8 0%, #f4f4f5 55%, rgba(255, 255, 255, 0) 80%);
-  animation: ladr-drift-1 28s ease-in-out infinite alternate-reverse;
+  animation: ladr-drift-1 18s ease-in-out infinite alternate-reverse;
 }
 
 @keyframes ladr-drift-1 {
@@ -233,9 +233,9 @@
   gap: 0.5rem;
   padding: 0.35rem 0.9rem;
   border-radius: var(--radius-full);
-  border: 1px solid rgba(var(--rgb-rayo), 0.45);
-  background: rgba(var(--rgb-rayo), 0.1);
-  color: var(--accent-gold-light);
+  border: 1px solid rgba(180, 83, 9, 0.45);
+  background: rgba(245, 158, 11, 0.16);
+  color: #92400e;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -264,11 +264,19 @@
   color: #1b1d24;
 }
 
-.ladr-hero-title span {
-  background: var(--gradient-gold);
+.ladr-hero-title span,
+.text-reverb {
+  background: linear-gradient(135deg, #b45309 0%, #ea580c 55%, #b91c1c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  text-shadow: none;
+}
+
+.badge-cromo {
+  background: #ece7dd;
+  border: 1px solid #d6cebf;
+  color: #353a46;
 }
 
 .ladr-hero-lead {

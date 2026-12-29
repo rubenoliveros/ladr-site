@@ -122,6 +122,15 @@ const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogI
     <ClientRouter />
   </head>
   <body>
+    <div class="ladr-aurora-bg" aria-hidden="true" transition:persist="ladr-aurora">
+      <div class="ladr-aurora-band ladr-aurora-gold"></div>
+      <div class="ladr-aurora-band ladr-aurora-white-1"></div>
+      <div class="ladr-aurora-band ladr-aurora-orange"></div>
+      <div class="ladr-aurora-band ladr-aurora-white-2"></div>
+      <div class="ladr-aurora-band ladr-aurora-red"></div>
+      <div class="ladr-aurora-band ladr-aurora-chrome"></div>
+    </div>
+
     <Navbar />
 
     <main id="pageOutlet">
@@ -152,7 +161,12 @@ const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogI
           ? window.location.pathname
           : `${window.location.pathname}/`;
         document.querySelectorAll<HTMLAnchorElement>('[data-route-link]').forEach((link) => {
+          if (link.hasAttribute('data-nav-section') && path === '/') return;
           const linkPath = link.getAttribute('data-route-link') || '/';
+          if (linkPath.includes('#')) {
+            link.classList.remove('active');
+            return;
+          }
           const isActive =
             linkPath === '/'
               ? path === '/'
