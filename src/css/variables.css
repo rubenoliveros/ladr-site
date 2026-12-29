@@ -3,16 +3,16 @@
    ========================================================================== */
 
 :root {
-  /* Paleta oficial LADR (tema claro cálido): marfil suave, tarjetas blancas, cromo, dorado y fuego. */
-  --color-bg-primary: #f7f4ee;
-  --color-bg-secondary: #efeae0;
+  /* Paleta oficial LADR (clara y cálida): blanco puro, oro, naranja, rojo fuego y cromo. */
+  --color-bg-primary: #faf8f5;
+  --color-bg-secondary: #f3efe8;
   --color-bg-surface: #ffffff;
-  --color-bg-surface-elevated: #faf8f4;
+  --color-bg-surface-elevated: #fcfaf7;
 
   /* Tokens LADR */
-  --bg-primary: #f7f4ee;
+  --bg-primary: #faf8f5;
   --bg-surface: #ffffff;
-  --border-subtle: #e2dacb;
+  --border-subtle: #e5dfd5;
   --text-primary: #1b1d24;
   --text-secondary: #4a4f5c;
   --accent-gold-light: #fde047;
@@ -54,8 +54,8 @@
   --color-text-dim: #6b7280;
 
   /* Fonts */
-  --font-heading: 'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   /* Gradients */

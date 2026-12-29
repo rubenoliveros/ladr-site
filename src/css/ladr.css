@@ -3,20 +3,116 @@
    Diferencia visual respecto al layout anterior.
    ========================================================================== */
 
+/* ==========================================================================
+   LADR — AURORA BOREAL SUTIL (colores del logo intercalados con blanco)
+   ========================================================================== */
+
+.ladr-aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.ladr-aurora-band {
+  position: absolute;
+  width: 75vw;
+  height: 55vh;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.42;
+  will-change: transform;
+}
+
+.ladr-aurora-gold {
+  top: -12vh;
+  left: -10vw;
+  background: radial-gradient(circle, #fde047 0%, #f59e0b 55%, rgba(255, 255, 255, 0) 80%);
+  animation: ladr-drift-1 22s ease-in-out infinite alternate;
+}
+
+.ladr-aurora-white-1 {
+  top: 10vh;
+  left: 20vw;
+  width: 60vw;
+  height: 40vh;
+  opacity: 0.9;
+  filter: blur(45px);
+  background: radial-gradient(circle, #ffffff 0%, #ffffff 60%, rgba(255, 255, 255, 0) 100%);
+}
+
+.ladr-aurora-orange {
+  top: 28vh;
+  right: -12vw;
+  background: radial-gradient(circle, #f97316 0%, #f59e0b 50%, rgba(255, 255, 255, 0) 80%);
+  animation: ladr-drift-2 26s ease-in-out infinite alternate;
+}
+
+.ladr-aurora-white-2 {
+  top: 52vh;
+  right: 18vw;
+  width: 65vw;
+  height: 42vh;
+  opacity: 0.92;
+  filter: blur(45px);
+  background: radial-gradient(circle, #ffffff 0%, #ffffff 60%, rgba(255, 255, 255, 0) 100%);
+}
+
+.ladr-aurora-red {
+  bottom: -14vh;
+  left: -8vw;
+  opacity: 0.28;
+  background: radial-gradient(circle, #dc2626 0%, #f97316 55%, rgba(255, 255, 255, 0) 80%);
+  animation: ladr-drift-3 24s ease-in-out infinite alternate;
+}
+
+.ladr-aurora-chrome {
+  bottom: 6vh;
+  right: 10vw;
+  opacity: 0.35;
+  background: radial-gradient(circle, #d4d4d8 0%, #f4f4f5 55%, rgba(255, 255, 255, 0) 80%);
+  animation: ladr-drift-1 28s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes ladr-drift-1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(8vw, 6vh) scale(1.1); }
+}
+
+@keyframes ladr-drift-2 {
+  0% { transform: translate(0, 0) scale(1.05); }
+  100% { transform: translate(-10vw, 8vh) scale(0.95); }
+}
+
+@keyframes ladr-drift-3 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(12vw, -5vh) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ladr-aurora-band {
+    animation: none;
+  }
+}
+
+#pageOutlet,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
 .ladr-hero {
   position: relative;
   padding: calc(var(--nav-height) + 4rem) 0 4.5rem;
   overflow: hidden;
-  border-bottom: 2px solid rgba(var(--rgb-rayo), 0.35);
-  background:
-    radial-gradient(ellipse 85% 65% at 50% 0%, rgba(253, 224, 71, 0.42), rgba(245, 158, 11, 0.18) 42%, transparent 76%),
-    radial-gradient(ellipse 55% 45% at 88% 35%, rgba(249, 115, 22, 0.16), transparent 72%),
-    radial-gradient(ellipse 55% 45% at 12% 80%, rgba(245, 158, 11, 0.14), transparent 72%),
-    linear-gradient(180deg, #fffdf8 0%, #f7f4ee 100%);
+  border-bottom: 1px solid rgba(var(--rgb-rayo), 0.28);
+  background: transparent;
 }
 
 .navbar {
-  background: rgba(255, 253, 248, 0.9);
+  background: rgba(255, 255, 255, 0.86);
   border-bottom: 2px solid rgba(var(--rgb-rayo), 0.35);
   backdrop-filter: blur(12px);
 }
@@ -31,11 +127,10 @@
 }
 
 .footer {
-  background:
-    radial-gradient(ellipse 85% 95% at 50% 100%, rgba(253, 224, 71, 0.28), rgba(245, 158, 11, 0.1) 50%, transparent 78%),
-    linear-gradient(180deg, #f3efe6 0%, #e9e2d4 100%);
+  background: rgba(255, 255, 255, 0.88);
   border-top: 2px solid rgba(var(--rgb-rayo), 0.35);
   color: #1b1d24;
+  backdrop-filter: blur(10px);
 }
 
 .footer .footer-heading,

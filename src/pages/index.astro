@@ -20,6 +20,15 @@ const ladrJsonLd = {
   preloadImage={ladrData.logo}
   jsonLd={ladrJsonLd}
 >
+  <div class="ladr-aurora-bg" aria-hidden="true">
+    <div class="ladr-aurora-band ladr-aurora-gold"></div>
+    <div class="ladr-aurora-band ladr-aurora-white-1"></div>
+    <div class="ladr-aurora-band ladr-aurora-orange"></div>
+    <div class="ladr-aurora-band ladr-aurora-white-2"></div>
+    <div class="ladr-aurora-band ladr-aurora-red"></div>
+    <div class="ladr-aurora-band ladr-aurora-chrome"></div>
+  </div>
+
   <section class="ladr-hero" id="inicio">
     <div class="container ladr-hero-inner">
       <span class="ladr-badge">★ Comunidad abierta · PWA</span>
@@ -47,6 +56,19 @@ const ladrJsonLd = {
         <a href="/en-vivo/" class="btn btn-secondary"><span>Eventos y archivo</span></a>
         <a href="/actas/" class="btn btn-secondary"><span>Actas y transparencia</span></a>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="comunidad" style="padding-top:3.5rem;padding-bottom:3.5rem;">
+    <div class="container">
+      <article class="ladr-card" style="max-width:860px;margin:0 auto;text-align:center;padding:2.5rem 2rem;border-color:rgba(var(--rgb-rayo), 0.45);">
+        <span class="section-tag">Sumarse</span>
+        <h2 class="section-title" style="margin-bottom:0.75rem;">Haz parte de la <span class="text-reverb">comunidad</span></h2>
+        <p class="ladr-card-text" style="max-width:620px;margin:0 auto 1.5rem;">
+          Mientras construimos la futura app de {ladrData.shortName}, este es el punto de encuentro para conocer el proyecto, seguir las decisiones y sumarte a lo que viene.
+        </p>
+        <a href="#contacto" class="btn btn-primary"><span>Quiero unirme</span></a>
+      </article>
     </div>
   </section>
 

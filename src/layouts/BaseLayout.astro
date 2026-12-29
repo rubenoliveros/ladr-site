@@ -14,7 +14,6 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import AudioPlayer from '../components/AudioPlayer.astro';
 import BookingModal from '../components/BookingModal.astro';
-import CommunityPopup from '../components/CommunityPopup.astro';
 import LyricsModal from '../components/LyricsModal.astro';
 import PreviewBadge from '../components/PreviewBadge.astro';
 
@@ -85,11 +84,11 @@ const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogI
       <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
     )}
 
-    <!-- Google Fonts: Syne (Headings) & Plus Jakarta Sans (Body) -->
+    <!-- Google Fonts: Bricolage Grotesque (Headings) & DM Sans (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -134,7 +133,6 @@ const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogI
     <AudioPlayer />
 
     <BookingModal />
-    <CommunityPopup />
     <LyricsModal />
 
     <PreviewBadge />
