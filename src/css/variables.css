@@ -13,19 +13,19 @@
   --bg-primary: #f8f9fa;
   --bg-surface: #ffffff;
   --border-subtle: #dbe2ea;
-  --text-primary: #10233f;
+  --text-primary: #0b0b0c;
   --text-secondary: #475569;
   --accent-gold-light: #d97706;
   --accent-gold: #b45309;
   --accent-gold-dark: #92400e;
-  --accent-orange: #10233f;
+  --accent-orange: #0b0b0c;
   --accent-red: #991b1b;
 
   /* Canales RGB para transparencias */
   --rgb-rayo: 180, 83, 9;
-  --rgb-sancocho: 16, 35, 63;
+  --rgb-sancocho: 11, 11, 12;
   --rgb-cromo: 71, 85, 105;
-  --rgb-hueso: 16, 35, 63;
+  --rgb-hueso: 11, 11, 12;
   --rgb-bg: 248, 249, 250;
   --rgb-success: 22, 101, 52;
 
@@ -48,7 +48,7 @@
   --color-success: #6bbf59;
 
   /* Typography Colors */
-  --color-text-main: #10233f;
+  --color-text-main: #0b0b0c;
   --color-text-subtle: #334155;
   --color-text-muted: #475569;
   --color-text-dim: #64748b;
@@ -60,10 +60,10 @@
 
   /* Gradients */
   --gradient-gold: linear-gradient(135deg, #c2881e 0%, #92400e 100%);
-  --gradient-chrome: linear-gradient(180deg, #10233f 0%, #334155 100%);
-  --gradient-fire: linear-gradient(135deg, #10233f 0%, #1e3a5f 100%);
-  --gradient-reverb: linear-gradient(135deg, #10233f 0%, #1e3a5f 100%);
-  --gradient-fuego: linear-gradient(135deg, #10233f 0%, #1e3a5f 100%);
+  --gradient-chrome: linear-gradient(180deg, #0b0b0c 0%, #334155 100%);
+  --gradient-fire: linear-gradient(135deg, #0b0b0c 0%, #27272a 100%);
+  --gradient-reverb: linear-gradient(135deg, #0b0b0c 0%, #27272a 100%);
+  --gradient-fuego: linear-gradient(135deg, #0b0b0c 0%, #27272a 100%);
 
   /* Glows & Shadows */
   --glow-rayo: 0 0 25px rgba(var(--rgb-rayo), 0.45);
