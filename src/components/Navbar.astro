@@ -88,8 +88,43 @@ import { navItems } from '../lib/nav';
       link.addEventListener('click', () => setDrawerOpen(false));
     });
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer?.classList.contains('open')) {
+        setDrawerOpen(false);
+        toggleBtn?.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!drawer?.classList.contains('open')) return;
+      const target = e.target as Node | null;
+      if (target && !drawer.contains(target) && !toggleBtn?.contains(target)) {
+        setDrawerOpen(false);
+      }
+    });
+
+    const syncSubpageNav = () => {
+      const path = window.location.pathname.endsWith('/')
+        ? window.location.pathname
+        : `${window.location.pathname}/`;
+      const map: Record<string, string> = {
+        '/directores/': 'directores',
+        '/actas/': 'transparencia',
+        '/privacidad/': 'transparencia',
+        '/contacto/': 'contacto'
+      };
+      const section = map[path];
+      if (!section) return;
+      document.querySelectorAll<HTMLAnchorElement>('[data-nav-section]').forEach((link) => {
+        link.classList.toggle('active', link.dataset.navSection === section);
+      });
+    };
+
+    syncSubpageNav();
+
     document.addEventListener('astro:page-load', () => {
       setDrawerOpen(false);
+      syncSubpageNav();
     });
   }
 </script>

@@ -150,6 +150,28 @@
   color: #cbd5e1;
 }
 
+.footer .footer-legal-link {
+  color: #e2e8f0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer .footer-legal-link:hover {
+  color: #fde68a;
+}
+
+.nav-toggle-btn[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle-btn[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle-btn[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 /* Scroll-spy vertical side ribbon (desktop) */
 .ladr-side-nav {
   position: fixed;
@@ -289,7 +311,7 @@
 
 .ladr-card-icon {
   background: #0b0b0c;
-  color: #ffffff;
+  color: #fde68a;
 }
 
 .ladr-hero-lead {
