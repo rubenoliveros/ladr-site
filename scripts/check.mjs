@@ -158,9 +158,9 @@ async function checkPreviewAndHeaders() {
   }
 }
 
-// 4. Archivos base y PWA instalable
+// 4. Archivos base y regla sin PWA instalable (la PWA vive en LADR App)
 function checkLaunchFilesAndNoPwa() {
-  const requiredPublicFiles = ['robots.txt', '404.html', 'apple-touch-icon.png', 'favicon.svg', '_redirects', 'manifest.webmanifest'];
+  const requiredPublicFiles = ['robots.txt', '404.html', 'apple-touch-icon.png', 'favicon.svg', '_redirects'];
 
   for (const file of requiredPublicFiles) {
     if (!existsSync(join(ROOT, 'public', file))) {
@@ -168,9 +168,18 @@ function checkLaunchFilesAndNoPwa() {
     }
   }
 
+  for (const manifestFile of ['site.webmanifest', 'manifest.webmanifest', 'manifest.json']) {
+    if (existsSync(join(ROOT, 'public', manifestFile))) {
+      errors.push(`public/${manifestFile} — Prohibido archivo de manifiesto PWA en LADR_Site (PLAN.md v3).`);
+    }
+  }
+
   const layoutPath = join(ROOT, 'src', 'layouts', 'BaseLayout.astro');
   if (existsSync(layoutPath)) {
     const layout = readFileSync(layoutPath, 'utf8');
+    if (/<link\s+[^>]*rel=["']manifest["']/i.test(layout)) {
+      errors.push('src/layouts/BaseLayout.astro — Prohibido <link rel="manifest"> en LADR_Site (PLAN.md v3).');
+    }
     if (!/<meta\s+[^>]*name=["']twitter:card["']/i.test(layout)) {
       errors.push('src/layouts/BaseLayout.astro — Falta <meta name="twitter:card" ...>.');
     }

@@ -1,31 +1,34 @@
-# PALETA.md — Los Amigos de Rubén (LADR)
+# PALETA.md — LADR
 
-Paleta extraída del logo de referencia (`brand/logo-ladr-ref.jpg`): estética negra, cromo metálico, dorado brillante y acentos de fuego (amarillo → naranja → rojo).
+Paleta institucional oficial de **LADR** (sitio estático en `LADR_Site`). Base clara y sobria alineada con el negro y el oro del logo transparente (`public/images/logo/ladr-logo.webp`).
 
 ## Colores base
 
-| Rol | Token CSS sugerido | Hex | Uso |
+| Rol | Token CSS | Hex | Uso |
 | :--- | :--- | :--- | :--- |
-| Fondo principal | `--bg-primary` | `#0B0B0C` | Fondo general (dark mode nativo) |
-| Superficie / tarjetas | `--bg-surface` | `#161618` | Cards de proyectos, directores, modales |
-| Borde sutil | `--border-subtle` | `#2A2A2E` | Divisores y contornos |
-| Texto principal (cromo claro) | `--text-primary` | `#F5F5F7` | Títulos y cuerpo principal |
-| Texto secundario (cromo medio) | `--text-secondary` | `#B0B3B8` | Subtítulos, metadatos, roles |
+| Fondo principal | `--bg-primary` / `--color-bg-primary` | `#F8F9FA` | Lienzo general |
+| Fondo secundario | `--color-bg-secondary` | `#EEF1F5` | Secciones alternas |
+| Superficie / tarjetas | `--bg-surface` / `--color-bg-surface` | `#FFFFFF` | Cards y navbar |
+| Borde sutil | `--border-subtle` | `#DBE2EA` | Divisores y contornos |
+| Texto principal (negro logo) | `--text-primary` | `#0B0B0C` | Títulos, íconos, banda `#comunidad`, footer |
+| Texto secundario | `--text-secondary` | `#475569` | Cuerpo, subtítulos y metadatos |
 
-## Acentos de marca (Logo LADR)
+## Acentos de marca
 
-| Rol | Token CSS sugerido | Hex | Uso |
+| Rol | Token CSS | Hex | Uso |
 | :--- | :--- | :--- | :--- |
-| Oro brillante | `--accent-gold-light` | `#FDE047` | Highlights, brillos, hover |
-| Oro principal | `--accent-gold` | `#F59E0B` | CTAs principales, estrellas, badges |
-| Bronce / oro profundo | `--accent-gold-dark` | `#B45309` | Sombras, estados activos, degradados |
-| Naranja fuego | `--accent-orange` | `#F97316` | Acentos de energía, etiquetas |
-| Rojo fuego | `--accent-red` | `#DC2626` | Acentos fuertes, alertas, hover secundario |
+| Oro sobrio | `--accent-gold` | `#B45309` | Líneas de énfasis, degradados clave, botones |
+| Oro claro | `--accent-gold-light` | `#D97706` | Estados activos y hover |
+| Oro profundo | `--accent-gold-dark` | `#92400E` | Sombras y contrastes altos |
+| Rojo alerta | `--accent-red` | `#991B1B` | Alertas y errores |
+
+## Tipografía
+
+- **Títulos:** `Bricolage Grotesque`
+- **Cuerpo:** `DM Sans`
 
 ## Degradados clave
 
-- **Dorado LADR:** `linear-gradient(135deg, #FDE047 0%, #F59E0B 50%, #B45309 100%)`
-- **Cromo:** `linear-gradient(180deg, #FFFFFF 0%, #D4D4D8 55%, #71717A 100%)`
-- **Fuego (alas/rayos):** `linear-gradient(135deg, #FDE047 0%, #F97316 55%, #DC2626 100%)`
-
-> **Nota sobre el archivo del logo:** `brand/logo-ladr-ref.jpg` trae fondo de cuadrícula de transparencia horneado (es `.jpg`, no `.png` transparente). Conviene exportar o recortar la versión `.png` / `.webp` con fondo transparente real antes de usarla en el header o como íconos PWA.
+- **Dorado LADR:** `linear-gradient(135deg, #C2881E 0%, #92400E 100%)`
+- **Negro / Oro (`.text-reverb`):** `linear-gradient(135deg, #0B0B0C 0%, #B45309 100%)`
+- **Cromo oscuro:** `linear-gradient(180deg, #0B0B0C 0%, #334155 100%)`

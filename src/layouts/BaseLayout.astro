@@ -75,10 +75,9 @@ const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogI
       <link rel="canonical" href={canonicalUrl} />
     )}
 
-    <!-- Favicon, Touch Icon & PWA Manifest -->
+    <!-- Favicon & Touch Icon (sin PWA instalable en LADR_Site; la PWA vive en LADR App) -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
 
     {preloadImage && (
       <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
@@ -150,9 +149,7 @@ const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogI
 
     <script>
       import { redirectLegacyHashIfNeeded } from '../utils/legacyHash';
-      import { registerServiceWorker } from '../utils/pwa';
 
-      registerServiceWorker();
       redirectLegacyHashIfNeeded();
       window.addEventListener('hashchange', redirectLegacyHashIfNeeded);
 
